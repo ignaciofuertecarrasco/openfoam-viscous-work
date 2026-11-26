@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    # compile the fvOption against the official OpenFOAM image
+    runs-on: ubuntu-24.04
+    container: opencfd/openfoam-default:2512
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: bash
+        run: |
+          source /usr/lib/openfoam/openfoam*/etc/bashrc || true
+          cd turboaiFvOptions && wmake libso
+          ls "$FOAM_USER_LIBBIN"/libturboaiFvOptions.so

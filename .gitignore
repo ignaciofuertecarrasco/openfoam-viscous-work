@@ -1,0 +1,4 @@
+turboaiFvOptions/lnInclude/
+turboaiFvOptions/Make/linux64*/
+*.o
+*.dep
