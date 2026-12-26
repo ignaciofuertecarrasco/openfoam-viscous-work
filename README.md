@@ -25,7 +25,7 @@ where the term matters for the wall temperature.**
 
 | **0.35 → 0.884** | **up to 150 K** | **+26 %** | **~60 lines** |
 |:-:|:-:|:-:|:-:|
-| recovery factor (theory 0.892) | higher adiabatic wall temperature on the suction side | heat load into the vane once the term is in | of C++, no change to the solver |
+| recovery factor, rear pressure side (theory 0.892) | higher adiabatic wall temperature on the suction side | heat load into the vane once the term is in | of C++, no change to the solver |
 <!-- glance:end -->
 
 
@@ -50,7 +50,7 @@ cascade at 1600 K and exit Mach 0.9, I got:
 
 | | default energy equation | with `viscousWork` | turbulent theory |
 |---|---|---|---|
-| recovery factor, suction side | 0.35 | 0.884 | 0.892 (Pr^(1/3)) |
+| recovery factor, rear pressure side | 0.35 | 0.884 | 0.892 (Pr^(1/3)) |
 | adiabatic wall temperature, rear suction side | ~1420 K | ~1580 K | |
 | heat load into a vane wall at 1100 K | reference | +26 % | |
 
@@ -75,8 +75,9 @@ The effective stress includes the turbulent (Boussinesq) part, which is what you
 
 ## Checks
 
-* Recovery factor 0.884 on the turbulent suction side, against 0.892 from Pr^(1/3). Near the leading edge, where the
-  boundary layer is laminar, it sits close to Pr^(1/2).
+* Recovery factor 0.884 on the rear pressure side, where the boundary layer is turbulent, against 0.892 from
+  Pr^(1/3). On the suction side it starts close to Pr^(1/2) near the leading edge, where the boundary layer is
+  laminar, and rises to about 0.92 further back.
 * Stagnation-point heat transfer coefficient within 4 % of the Frössling correlation.
 * Heat transfer coefficient within 2 % on a finer mesh.
 
